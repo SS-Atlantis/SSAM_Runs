@@ -1,6 +1,6 @@
 # March - August 2019, Heidi Pethybridge
 # Updated July 2020, Javier Porobic
-# Updated Jan 2023, Beth Fulton & Raisha Lovindeer
+# Updated Oct 2023, Beth Fulton & Raisha Lovindeer
 # Salish Sea Atlantis model run file
 #############################################
 # Run parameters
@@ -8,6 +8,7 @@ verbose       	    0   # Detailed logged output
 check_dups    	    0   # click 1 to check for duplicated params
 flag_replicated_old 0   # Whether reproducing old code quirks
 flag_replicated_old_PPmort 1
+flag_mig_in_bioindx 0   # Writes total biomass (across every MIGID entry) from migration array into biomindx.txt
 flagecon_on         0   # Flag showing whether want economics loaded and submodel run (1) or not (0)
 flag_fisheries_on   1   # Flag showing whether want fisheries loaded and submodel run (1) or not (0)
 flag_skip_biol      0   # Flag showing whether want biological model; If 1 the Ecology submodel is not loaded only for debugging!
@@ -25,11 +26,13 @@ flag_sanity_check   1   # flag to check for the large vertebrate reproduction bu
 flag_contam_sanity_check 0   # flag to turn on checking of contaminant fluxes
 
 flagenviro_warn     1   # Flag indicating that whether want warnings about environmental constraints on movement recorded to the logfile 
+trackWind 0 # Flag to turn on tracking wind using forcing files
+
 flag_old_embryo_init        0
 flag_replicate_old_calendar 0
 external_populations        0
 flag_multiyr_migs           1
-flag_mig_in_bioindx         0 # Writes total biomass (across every MIGID entry) from migration array into biomindx.txt
+flag_mig_in_bioindx         0
 store_aggregate_yoy         1
 store_mig_array             1
 
@@ -64,16 +67,16 @@ flagIsPolar   0
 tburnday      0
 
 title      SalishSea model run
-dt         12 hour     # 12 hour time step
-tstop      18250 day   # Stop time after the given period (1822 = 5; 3650=10; 5475=15; 7300=20, 12775 = 35, 18250 = 50)
-toutstart  0 day    # 5475 Output start time (after 15 y burn-in) 
-toutinc    90 day      # Write output with this periodicity: 1yr run = 1 day; 5 year = 30; 20 year = 91 days
-toutfinc   365 day     # Write fisheries output with this periodicity
+dt         12 hour    # 12 hour time step
+tstop      20075 day   # Stop time after the given period (1825 = 5; 3650=10; 5475=15; 7300=20, 12775 = 35, 18250 = 50, 20075 = 55)
+toutstart  9125 day    # Output start time (after 15 y burn-in, before contaminant release)
+toutinc    30 day      # Write output with this periodicity: 1yr run = 1 day; 5 year = 30; 20 year = 91 days
+toutfinc   30 day     # Write fisheries output with this periodicity
 
 tsumout    365 day     # Write stock state summary with this periodicity; migration debug
 fishout    1          # Switch to turn fisheries output on = 1, off = 0
 flagreusefile 2        # Switch to show want to append output file no = 0, yes = 1, replace = 2
-flagannual_Mest 1      # Write out mortality per predator annually (1) or not (0) #
+flagannual_Mest 0      # Write out mortality per predator annually (1) or not (0) #
 
 # Parameters defining the numbers of certain types of groups (needed to  parameter arrays in the
 # initialisation section of the model, best left untouched for now)
@@ -121,22 +124,15 @@ K_max_active_cities 0
 K_num_oil_companies 0
 
 # Contaminant information (only used when track_contaminants set to 1)
-num_contaminants  0
+num_contaminants  4
 
-contaminant_names 0
+contaminant_names 4
+Naphthalene Phenanthrene Pyrene Benzo
 
-contaminant_units 0
+contaminant_units 4
+mgPAH/m^3 mgPAH/m^3 mgPAH/m^3 mgPAH/m^3
 
-flag_pollutant_impacts 0
-
-# See the manual for more info
-external_box 0
-flagAllowLand 0
-flag_old_embryo_init 0  #This flag is to allow legacy models to have the same starting conditions under the new code as they did in older version
-flag_replicate_old_calendar 0 #This flag specifically allows for legacy models and the influence of environment on the distribution of recruits to be replicated in the newer code
-flag_use_deltaH 0
-store_aggregate_yoy 0
-store_mig_array 0
+flag_pollutant_impacts 0 # control for light and noise pollution 
 
 ################################################
 # List of functional groups (58)				
